@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roup | Customer Service Specialist - IRS</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e3a8a',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        brand: {
+                            blue: '#2563eb',
+                            teal: '#0d9488',
+                            cyan: '#06b6d4',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animasi halus saat scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Animasi progress bar */
+        .skill-bar-fill {
+            width: 0%;
+            transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-cyan-500 selection:text-white overflow-x-hidden">
+
+    <!-- Navbar Responsif -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/85 backdrop-blur-md border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo / Brand -->
+                <a href="#beranda" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-900 to-brand-blue flex items-center justify-center text-white font-bold text-lg shadow-md group-hover:shadow-cyan-500/30 transition-shadow">
+                        R
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-navy-900 text-lg leading-tight tracking-tight">ROUP</span>
+                        <span class="text-[11px] font-medium text-brand-teal tracking-wider uppercase">CS Specialist • IRS</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#beranda" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-blue hover:bg-blue-50 transition-colors">Beranda</a>
+                    <a href="#tentang" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-blue hover:bg-blue-50 transition-colors">Tentang</a>
+                    <a href="#pengalaman" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-blue hover:bg-blue-50 transition-colors">Pengalaman</a>
+                    <a href="#keahlian" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-blue hover:bg-blue-50 transition-colors">Keahlian</a>
+                    <a href="#kontak" class="ml-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-navy-900 to-brand-blue hover:from-brand-blue hover:to-cyan-600 shadow-md hover:shadow-lg transition-all">
+                        Hubungi Saya
+                    </a>
+                </nav>
+
+                <!-- Tombol Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Buka menu navigasi" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-blue">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Panel Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 shadow-lg">
+            <div class="px-4 pt-2 pb-5 space-y-1">
+                <a href="#beranda" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50 hover:text-brand-blue">Beranda</a>
+                <a href="#tentang" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50 hover:text-brand-blue">Tentang</a>
+                <a href="#pengalaman" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50 hover:text-brand-blue">Pengalaman</a>
+                <a href="#keahlian" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50 hover:text-brand-blue">Keahlian</a>
+                <a href="#kontak" class="mobile-nav-link block px-4 py-3 mt-2 rounded-xl text-base font-semibold text-center text-white bg-gradient-to-r from-navy-900 to-brand-blue">Hubungi Saya</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="beranda" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white overflow-hidden">
+            <!-- Dekorasi Latar Belakang -->
+            <div class="absolute inset-0 overflow-hidden pointer-events-none">
+                <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-cyan-500/15 blur-3xl"></div>
+                <div class="absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-blue-600/20 blur-3xl"></div>
+                <div class="absolute inset-0 opacity-[0.04]" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 28px 28px;"></div>
+            </div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                    <!-- Kolom Teks -->
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-cyan-300 text-xs sm:text-sm font-semibold tracking-wide mb-6">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                            Tersedia untuk Kolaborasi & Peluang Profesional
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4">
+                            HALO, NAMA SAYA
+                            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-300 to-blue-400 mt-1">
+                                ROUP
+                            </span>
+                        </h1>
+
+                        <h2 class="text-lg sm:text-2xl font-medium text-slate-200 mb-6">
+                            Customer Service Specialist <span class="text-cyan-400 mx-1">|</span> 5 Tahun Pengalaman di IRS
+                        </h2>
+
+                        <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                            Profesional layanan pelanggan yang berdedikasi tinggi dalam menghadirkan solusi cepat, tepat, dan empatik. Berpengalaman selama setengah dekade menangani berbagai dinamika komunikasi pelanggan, manajemen keluhan, serta menjaga kepuasan dan loyalitas pelanggan di <strong class="text-white">IRS</strong>.
+                        </p>
+
+                        <!-- Tombol CTA -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                            <a href="#kontak" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold shadow-lg shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                                Hubungi Saya
+                            </a>
+                            <a href="#pengalaman" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold backdrop-blur-sm transition-all transform hover:-translate-y-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                                Lihat Pengalaman
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Foto Profil -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative">
+                            <!-- Efek Glow di belakang foto -->
+                            <div class="absolute -inset-3 rounded-full bg-gradient-to-tr from-cyan-400 via-blue-500 to-teal-400 opacity-60 blur-lg animate-pulse"></div>
+                            
+                            <!-- Bingkai Foto -->
+                            <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full p-2 bg-gradient-to-tr from-cyan-400 via-white/80 to-blue-600 shadow-2xl">
+                                <img 
+                                    src="1.jpg" 
+                                    alt="Foto Profil Roup"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/400x400/0f172a/38bdf8?text=ROUP%0ACS+IRS';"
+                                    class="w-full h-full object-cover rounded-full border-4 border-navy-900 bg-navy-900"
+                                >
+                            </div>
+
+                            <!-- Badge Pengalaman Melayang -->
+                            <div class="absolute -bottom-3 -left-4 sm:bottom-2 sm:-left-6 bg-white text-navy-900 px-4 py-3 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-blue-100 text-brand-blue flex items-center justify-center">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-extrabold leading-none">5+ Tahun</p>
+                                    <p class="text-[11px] font-medium text-slate-500 mt-0.5">Pengalaman CS IRS</p>
+                                </div>
+                            </div>
+
+                            <!-- Badge Layanan Melayang -->
+                            <div class="absolute top-2 -right-3 sm:top-6 sm:-right-6 bg-white text-navy-900 px-4 py-2.5 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                <span class="text-xs font-bold">Ramah & Solutif</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Statistik Singkat -->
+        <section class="relative -mt-8 sm:-mt-12 z-10 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    <!-- Stat 1 -->
+                    <div class="reveal bg-white rounded-2xl p-6 shadow-lg border border-slate-100 text-center hover:shadow-xl transition-shadow">
+                        <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-navy-900">5+</p>
+                        <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Tahun Pengalaman</p>
+                    </div>
+                    <!-- Stat 2 -->
+                    <div class="reveal bg-white rounded-2xl p-6 shadow-lg border border-slate-100 text-center hover:shadow-xl transition-shadow">
+                        <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-teal-50 text-brand-teal flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-navy-900">98%</p>
+                        <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Kepuasan Pelanggan</p>
+                    </div>
+                    <!-- Stat 3 -->
+                    <div class="reveal bg-white rounded-2xl p-6 shadow-lg border border-slate-100 text-center hover:shadow-xl transition-shadow">
+                        <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                            </svg>
+                        </div>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-navy-900">10K+</p>
+                        <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Penanganan Tiket/Keluhan</p>
+                    </div>
+                    <!-- Stat 4 -->
+                    <div class="reveal bg-white rounded-2xl p-6 shadow-lg border border-slate-100 text-center hover:shadow-xl transition-shadow">
+                        <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                            </svg>
+                        </div>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-navy-900">24/7</p>
+                        <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Komunikasi Efektif</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Tentang Saya -->
+        <section id="tentang" class="py-20 sm:py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal text-center max-w-3xl mx-auto mb-14">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-blue-100 text-brand-blue text-xs font-bold tracking-wider uppercase mb-3">
+                        Tentang Saya
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">
+                        Dedikasi Penuh untuk Pengalaman Pelanggan Terbaik
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="reveal lg:col-span-7 space-y-5 text-slate-600 text-base sm:text-lg leading-relaxed">
+                        <p>
+                            Halo! Saya <strong class="text-navy-900">Roup</strong>, seorang profesional <strong class="text-navy-900">Customer Service</strong> yang telah mendedikasikan waktu selama <strong class="text-brand-blue">5 tahun di IRS</strong>. Bagi saya, layanan pelanggan bukan sekadar menjawab pertanyaan atau menutup tiket, melainkan membangun kepercayaan jangka panjang melalui komunikasi yang tulus, ramah, dan berorientasi pada solusi.
+                        </p>
+                        <p>
+                            Selama bertugas di IRS, saya terbiasa bekerja di lingkungan yang dinamis dan berorientasi target. Saya mampu menjaga ketenangan di bawah tekanan, menganalisis akar masalah pelanggan secara cekatan, serta berkoordinasi erat dengan tim teknis maupun operasional untuk memastikan setiap kendala terselesaikan dengan tuntas.
+                        </p>
+                        <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="flex items-start gap-3 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                                <div class="w-10 h-10 shrink-0 rounded-xl bg-teal-50 text-brand-teal flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-navy-900 text-sm">Ramah & Empatik</h3>
+                                    <p class="text-xs text-slate-500 mt-1">Mendengarkan dengan saksama setiap kebutuhan dan keluhan pelanggan.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                                <div class="w-10 h-10 shrink-0 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-navy-900 text-sm">Cekatan & Solutif</h3>
+                                    <p class="text-xs text-slate-500 mt-1">Memberikan respons cepat dengan langkah penyelesaian yang tepat sasaran.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal lg:col-span-5">
+                        <div class="bg-gradient-to-br from-navy-900 to-navy-800 rounded-3xl p-8 text-white shadow-xl relative overflow-hidden">
+                            <div class="absolute top-0 right-0 -mt-6 -mr-6 w-32 h-32 rounded-full bg-cyan-500/20 blur-2xl"></div>
+                            <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                                Ringkasan Profil
+                            </h3>
+                            <dl class="space-y-4 text-sm">
+                                <div class="flex justify-between border-b border-white/10 pb-3">
+                                    <dt class="text-slate-300">Nama Lengkap</dt>
+                                    <dd class="font-semibold text-white">Roup</dd>
+                                </div>
+                                <div class="flex justify-between border-b border-white/10 pb-3">
+                                    <dt class="text-slate-300">Peran Utama</dt>
+                                    <dd class="font-semibold text-cyan-300">Customer Service Specialist</dd>
+                                </div>
+                                <div class="flex justify-between border-b border-white/10 pb-3">
+                                    <dt class="text-slate-300">Perusahaan</dt>
+                                    <dd class="font-semibold text-white">IRS</dd>
+                                </div>
+                                <div class="flex justify-between border-b border-white/10 pb-3">
+                                    <dt class="text-slate-300">Masa Pengalaman</dt>
+                                    <dd class="font-semibold text-white">5 Tahun</dd>
+                                </div>
+                                <div class="flex justify-between pb-1">
+                                    <dt class="text-slate-300">Bahasa</dt>
+                                    <dd class="font-semibold text-white">Bahasa Indonesia</dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Pengalaman Kerja -->
+        <section id="pengalaman" class="py-20 sm:py-24 bg-white">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal text-center max-w-3xl mx-auto mb-16">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-teal-100 text-brand-teal text-xs font-bold tracking-wider uppercase mb-3">
+                        Pengalaman Kerja
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">
+                        Perjalanan 5 Tahun di IRS
+                    </h2>
+                    <p class="text-slate-500 mt-3 text-base sm:text-lg">
+                        Rekam jejak dedikasi, pertumbuhan kompetensi, dan kontribusi nyata dalam menjaga kualitas layanan pelanggan.
+                    </p>
+                </div>
+
+                <!-- Timeline -->
+                <div class="relative border-l-2 border-blue-200 ml-3 sm:ml-6 space-y-10 pb-4">
+                    <!-- Item Timeline 1 -->
+                    <div class="reveal relative pl-8 sm:pl-12">
+                        <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-brand-blue ring-4 ring-blue-100"></span>
+                        <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-navy-900">Senior Customer Service Specialist</h3>
+                                    <p class="text-brand-blue font-semibold text-sm">IRS — Layanan & Dukungan Pelanggan</p>
+                                </div>
+                                <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-brand-blue w-fit">
+                                    Tahun ke-3 – ke-5
+                                </span>
+                            </div>
+                            <ul class="space-y-2.5 text-slate-600 text-sm sm:text-base">
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-5 h-5 text-brand-teal shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span><strong>Penanganan Keluhan Kompleks:</strong> Menjadi garda terdepan untuk menyelesaikan eskalasi keluhan pelanggan tingkat lanjut dengan pendekatan solutif dan menjaga tingkat kepuasan tetap tinggi.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-5 h-5 text-brand-teal shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span><strong>Koordinasi Tim Lintas Divisi:</strong> Bekerja sama erat dengan tim teknis, operasional, dan manajemen untuk mempercepat penyelesaian kendala pelanggan dan melaporkan tren masalah berulang.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-5 h-5 text-brand-teal shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span><strong>Optimasi Manajemen Tiket:</strong> Memastikan seluruh tiket bantuan terdokumentasi rapi, terklasifikasi akurat, dan terselesaikan sesuai standar waktu layanan (SLA).</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Item Timeline 2 -->
+                    <div class="reveal relative pl-8 sm:pl-12">
+                        <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-brand-teal ring-4 ring-teal-100"></span>
+                        <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-navy-900">Customer Service Representative</h3>
+                                    <p class="text-brand-teal font-semibold text-sm">IRS — Layanan & Dukungan Pelanggan</p>
+                                </div>
+                                <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold bg-teal-100 text-brand-teal w-fit">
+                                    Tahun ke-1 – ke-2
+                                </span>
+                            </div>
+                            <ul class="space-y-2.5 text-slate-600 text-sm sm:text-base">
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-5 h-5 text-brand-blue shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span><strong>Komunikasi Pelanggan Harian:</strong> Melayani pertanyaan, permintaan informasi, dan kendala pelanggan secara profesional melalui berbagai saluran komunikasi dengan bahasa yang jelas dan sopan.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-5 h-5 text-brand-blue shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span><strong>Manajemen Data & Pelaporan:</strong> Menginput, memperbarui, dan memvalidasi data pelanggan serta riwayat interaksi pada sistem CRM/ticketing secara teliti.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-5 h-5 text-brand-blue shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span><strong>Kepatuhan SOP Layanan:</strong> Menjalankan prosedur pelayanan standar IRS secara konsisten untuk menjaga kualitas dan reputasi perusahaan.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Keahlian (Skills) -->
+        <section id="keahlian" class="py-20 sm:py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal text-center max-w-3xl mx-auto mb-14">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-cyan-100 text-cyan-700 text-xs font-bold tracking-wider uppercase mb-3">
+                        Keahlian Utama
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">
+                        Kompetensi Layanan Pelanggan
+                    </h2>
+                    <p class="text-slate-500 mt-3 text-base sm:text-lg">
+                        Kombinasi keterampilan interpersonal dan penguasaan sistem yang diasah selama 5 tahun di lapangan.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Skill 1 -->
+                    <div class="reveal bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-navy-900">Komunikasi Persuasif</h3>
+                            <span class="text-sm font-bold text-brand-blue">96%</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4">Menyampaikan solusi dengan bahasa yang ramah, jelas, dan mudah dipahami pelanggan.</p>
+                        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                            <div class="skill-bar-fill bg-gradient-to-r from-brand-blue to-cyan-500 h-2.5 rounded-full" data-width="96%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 2 -->
+                    <div class="reveal bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-navy-900">Problem Solving</h3>
+                            <span class="text-sm font-bold text-brand-teal">95%</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4">Menganalisis akar masalah secara cepat dan menawarkan alternatif solusi terbaik.</p>
+                        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                            <div class="skill-bar-fill bg-gradient-to-r from-brand-teal to-cyan-400 h-2.5 rounded-full" data-width="95%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 3 -->
+                    <div class="reveal bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-navy-900">Manajemen Emosi</h3>
+                            <span class="text-sm font-bold text-brand-blue">94%</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4">Tetap tenang, sabar, dan profesional saat menangani situasi atau keluhan yang sensitif.</p>
+                        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                            <div class="skill-bar-fill bg-gradient-to-r from-brand-blue to-indigo-500 h-2.5 rounded-full" data-width="94%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 4 -->
+                    <div class="reveal bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-navy-900">CRM & Ticketing System</h3>
+                            <span class="text-sm font-bold text-cyan-600">92%</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4">Terampil mengelola alur tiket, pencatatan riwayat, dan pembaruan data pelanggan.</p>
+                        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                            <div class="skill-bar-fill bg-gradient-to-r from-cyan-500 to-blue-500 h-2.5 rounded-full" data-width="92%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 5 -->
+                    <div class="reveal bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-navy-900">Kerja Sama Tim</h3>
+                            <span class="text-sm font-bold text-brand-teal">95%</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4">Berkolaborasi efektif dengan sesama CS maupun divisi teknis demi hasil maksimal.</p>
+                        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                            <div class="skill-bar-fill bg-gradient-to-r from-teal-500 to-emerald-500 h-2.5 rounded-full" data-width="95%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 6 -->
+                    <div class="reveal bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-navy-900">Manajemen Waktu</h3>
+                            <span class="text-sm font-bold text-brand-blue">93%</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4">Mengatur prioritas penanganan tiket harian agar tetap responsif dan memenuhi SLA.</p>
+                        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                            <div class="skill-bar-fill bg-gradient-to-r from-blue-600 to-cyan-500 h-2.5 rounded-full" data-width="93%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Kontak -->
+        <section id="kontak" class="py-20 sm:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal text-center max-w-3xl mx-auto mb-14">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-blue-100 text-brand-blue text-xs font-bold tracking-wider uppercase mb-3">
+                        Kontak
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">
+                        Mari Terhubung & Berdiskusi
+                    </h2>
+                    <p class="text-slate-500 mt-3 text-base sm:text-lg">
+                        Tertarik untuk berkolaborasi atau mengetahui lebih lanjut tentang pengalaman saya di IRS? Silakan kirimkan pesan melalui formulir di bawah ini.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                    <!-- Info Kontak -->
+                    <div class="reveal lg:col-span-5 space-y-6">
+                        <div class="bg-gradient-to-br from-navy-900 to-navy-800 rounded-3xl p-8 text-white shadow-xl">
+                            <h3 class="text-xl font-bold mb-6">Informasi Kontak</h3>
+                            <div class="space-y-5">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-cyan-300">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-300 uppercase tracking-wider font-semibold">Email</p>
+                                        <p class="font-medium text-white mt-0.5">roup.cs@irs-portfolio.id</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-cyan-300">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-300 uppercase tracking-wider font-semibold">Pengalaman Utama</p>
+                                        <p class="font-medium text-white mt-0.5">Customer Service IRS (5 Tahun)</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-cyan-300">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-300 uppercase tracking-wider font-semibold">Lokasi</p>
+                                        <p class="font-medium text-white mt-0.5">Indonesia</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulir Kontak -->
+                    <div class="reveal lg:col-span-7">
+                        <form id="contact-form" class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-5">
+                            <!-- Notifikasi Sukses -->
+                            <div id="form-success" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-start gap-3">
+                                <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <div>
+                                    <p class="font-bold text-sm">Pesan Berhasil Terkirim!</p>
+                                    <p class="text-xs mt-0.5">Terima kasih telah menghubungi Roup. Pesan Anda telah diterima dan akan segera dibalas.</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="nama" class="block text-sm font-semibold text-navy-900 mb-1.5">Nama Lengkap</label>
+                                    <input type="text" id="nama" required placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-semibold text-navy-900 mb-1.5">Alamat Email</label>
+                                    <input type="email" id="email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="subjek" class="block text-sm font-semibold text-navy-900 mb-1.5">Subjek</label>
+                                <input type="text" id="subjek" required placeholder="Contoh: Diskusi Kerja Sama / Rekrutmen" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition">
+                            </div>
+
+                            <div>
+                                <label for="pesan" class="block text-sm font-semibold text-navy-900 mb-1.5">Pesan</label>
+                                <textarea id="pesan" rows="4" required placeholder="Tuliskan pesan Anda di sini..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-navy-900 to-brand-blue hover:from-brand-blue hover:to-cyan-600 text-white font-semibold shadow-md hover:shadow-lg transition-all cursor-pointer">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                                </svg>
+                                Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-400 py-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-blue to-cyan-500 flex items-center justify-center text-white font-bold text-sm">
+                    R
+                </div>
+                <span class="text-white font-semibold text-sm">ROUP — Customer Service IRS</span>
+            </div>
+            <p class="text-xs sm:text-sm text-center sm:text-right">
+                &copy; <span id="year">2026</span> Roup. Seluruh hak cipta dilindungi.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Interaktif -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set tahun otomatis di footer
+            const yearEl = document.getElementById('year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
+            // Toggle Menu Mobile
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIconOpen = document.getElementById('menu-icon-open');
+            const menuIconClose = document.getElementById('menu-icon-close');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function toggleMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden');
+                menuIconOpen.classList.toggle('hidden', isHidden);
+                menuIconClose.classList.toggle('hidden', !isHidden);
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMenu);
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        toggleMenu();
+                    }
+                });
+            });
+
+            // Animasi Reveal saat Scroll & Animasi Progress Bar Keahlian
+            const observerOptions = {
+                threshold: 0.15,
+                rootMargin: '0px 0px -40px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        
+                        // Jalankan animasi progress bar jika ada di dalam elemen
+                        const bars = entry.target.querySelectorAll('.skill-bar-fill');
+                        bars.forEach(bar => {
+                            const targetWidth = bar.getAttribute('data-width');
+                            if (targetWidth) {
+                                setTimeout(() => {
+                                    bar.style.width = targetWidth;
+                                }, 150);
+                            }
+                        });
+                        
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Penanganan Submit Formulir Kontak (tanpa alert)
+            const contactForm = document.getElementById('contact-form');
+            const formSuccess = document.getElementById('form-success');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Tampilkan notifikasi berhasil
+                formSuccess.classList.remove('hidden');
+                formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                
+                // Reset isi formulir
+                contactForm.reset();
+
+                // Sembunyikan notifikasi otomatis setelah 6 detik
+                setTimeout(() => {
+                    formSuccess.classList.add('hidden');
+                }, 6000);
+            });
+        });
+    </script>
+</body>
+</html>
